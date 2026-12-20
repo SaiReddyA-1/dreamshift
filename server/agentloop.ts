@@ -910,8 +910,8 @@ export async function compactSession(o: LoopOptions, s: Session, instructions = 
  *  session and the call. */
 const uniqueUsage = (u: LoopUsage, call: string): LoopUsage => ({ ...u, id: `${u.id || 'call'}:${call}` });
 
-/** Races a promise against the abort: Stop ends a tool call that hangs (a connector that never answers). */
-function orAbort<T>(p: Promise<T>, signal: AbortSignal | undefined, stopped: T): Promise<T> {
+/** Races a promise against the abort: Stop ends a tool call or a tool list that hangs (a connector that never answers). */
+export function orAbort<T>(p: Promise<T>, signal: AbortSignal | undefined, stopped: T): Promise<T> {
   if (!signal) return p;
   if (signal.aborted) return Promise.resolve(stopped);
   return new Promise<T>((resolve, reject) => {
