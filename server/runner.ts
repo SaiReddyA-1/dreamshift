@@ -984,7 +984,7 @@ const memoryTurnAhead = (id: string, priority: boolean, since: number) =>
 export async function retryPlaceWaits() {
   const now = Date.now();
   const waiting = listTasks()
-    .filter((t) => t.placeWait && t.status !== 'archived' && !running.has(t.id) && !placing.has(t.id))
+    .filter((t) => t.placeWait && t.status !== 'archived' && !running.has(t.id) && !placing.has(t.id) && !ownerGone(t))
     .sort((a, b) => (isPriority(a, now) ? 0 : 1) - (isPriority(b, now) ? 0 : 1) || a.placeWait!.since - b.placeWait!.since);
   // undefined is the server-only queue. A null owner can still have a paired computer.
   const queues = new Map<string | null | undefined, WaitingTurn[]>();
